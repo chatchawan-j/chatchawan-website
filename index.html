@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เว็บไซต์ของ ชัชวาล จันทร์ชาลี</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #e2eaff 0%, #b9d7fc 100%);
+            font-family: 'Itim', sans-serif;
+            color: #183153;
+            margin: 0;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #4658a6;
+            text-align: center;
+            margin-top: 36px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 6px #e6ebfa;
+        }
+        p {
+            font-size: 18px;
+            text-align: center;
+            color: #2e4053;
+        }
+        img {
+            width: 200px;
+            height: 200px;
+            border: 8px solid #8cb6f9;
+            border-radius: 50%;
+            box-shadow: 0 6px 24px rgba(70, 88, 166, 0.18);
+            display: block;
+            margin: 20px auto;
+            object-fit: cover;
+            background: #fff;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 30px auto 0 auto;
+            background-color: #f3f7fa;
+            box-shadow: 0 4px 14px 0 rgba(70, 88, 166, 0.09);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #c1d3f5;
+            padding: 16px;
+            font-size: 17px;
+        }
+        th {
+            background-color: #8cb6f9;
+            color: #22326b;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+        tr:nth-child(even) {
+            background-color: #eaf1fb;
+        }
+        tr:nth-child(odd) {
+            background-color: #f3f7fa;
+        }
+        td {
+            color: #374151;
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            table { width: 98%; }
+            img { width: 130px; height: 130px; }
+            th, td { font-size: 15px; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>หน้าแนะนำตัวของฉัน</h1>
+    <img src="https://media.discordapp.net/attachments/1381573541375508493/1405576438941220978/6727132d-fdd1-4ea1-9083-2b5cdd31a937.jpg?ex=689f5491&is=689e0311&hm=c9cc0f5de1d74e11e593fab768378b92ce8645edc7bd02b9745d4cfeb4c8a177&=&format=webp&width=514&height=914" alt="รูปภาพของฉัน">
+    <p>สวัสดีครับ! นี่คือหน้าเว็บแนะนำตัวของฉัน</p>
+    <table>
+        <thead>
+            <tr>
+                <th colspan="2">ข้อมูลส่วนตัว</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>รหัสประจำตัว</td>
+                <td>683380288-7</td>
+            </tr>
+            <tr>
+                <td>ชื่อ</td>
+                <td>ชัชวาล จันทร์ชาลี</td>
+            </tr>
+            <tr>
+                <td>อีเมล</td>
+                <td>chatchawan.j@kkumail.com</td>
+            </tr>
+            <tr>
+                <td>ความสนใจ</td>
+                <td>developer</td>
+            </tr>
+        </tbody>
+    </table>
+      <div class="rbox">
+        <button onclick="start_random()">กดเพื่อสุ่มตัวเลข 3 หลัก</button>
+        <div id="num">---</div>
+    </div>
+    <script>
+        let n = 0;
+        let numElem = document.getElementById("num");
+
+        function start_random(){
+            if(n>0) return;
+            n = 50;
+            next_number();
+        }
+        function next_number(){
+            var r =  Math.round(Math.random()*999)+"";
+            numElem.innerText = r.padStart(3,'0');
+            n--;
+            if(n>0){
+               setTimeout(next_number,150-n); 
+            }
+        }
+    </script>
+
+</body>
+</html>
